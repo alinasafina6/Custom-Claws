@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Custom Claws</title>
+    <!-- Load Fabric.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; }
+        .toolbar { margin: 20px; }
+        button { padding: 10px; margin: 0 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h2>Design Your Custom Set</h2>
+    
+    <div class="toolbar">
+        <strong>Base Polish:</strong>
+        <button onclick="changePolishColor('#fce4ec')">Light Pink</button>
+        <button onclick="changePolishColor('#d50000')">Classic Red</button>
+        <button onclick="changePolishColor('#212121')">Matte Black</button>
+        
+        <br><br>
+        <strong>Decorations:</strong>
+        <button onclick="addRhinestone()">Add Rhinestone</button>
+        <button onclick="addStripe()">Add Stripe</button>
+        <button onclick="addStarDecal()">Add Star Decal</button>
+        
+        <br><br>
+        <button onclick="exportDesign()" style="background-color: #4CAF50; color: white;">Save Design</button>
+    </div>
+
+    <!-- The workspace -->
+    <canvas id="nailCanvas" width="400" height="600" style="border: 2px solid #ccc; border-radius: 10px;"></canvas>
+
+    <!-- Load your custom JavaScript -->
+    <script src="/static/designer.js"></script>
+</body>
+</html>
