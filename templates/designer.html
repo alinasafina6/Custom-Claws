@@ -108,7 +108,9 @@
 
         /* Clean frame for the interactive canvas */
         .canvas-container {
-            background: #ffffff;
+            background-color: #a39194; 
+            background-image: radial-gradient(#69444c 1.5px, transparent 1.5px); 
+            background-size: 20px 20px;
             padding: 20px;
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
@@ -144,6 +146,17 @@
     <div class="workspace">
         <!-- Tools Menu -->
         <div class="toolbar">
+
+            <div class="tool-section">
+                <strong>Nail Shape</strong>
+                <button class="tool-btn" onclick="changeShape('oval')">Oval</button>
+                <button class="tool-btn" onclick="changeShape('square')">Square</button>
+                <button class="tool-btn" onclick="changeShape('soft_square')">Soft Square</button>
+                <button class="tool-btn" onclick="changeShape('almond')">Almond</button>
+                <button class="tool-btn" onclick="changeShape('coffin')">Coffin</button>
+                <button class="tool-btn" onclick="changeShape('stiletto')">Stiletto</button>
+            </div>
+
             <div class="tool-section">
                 <strong>Base Polish</strong>
                 <button class="tool-btn" onclick="changePolishColor('#fce4ec')">Light Pink</button>

@@ -1,19 +1,66 @@
 // Initialize the canvas and assign it to the HTML element
 const canvas = new fabric.Canvas('nailCanvas');
 
-// Create a base nail shape (using an ellipse for an "almond" shape prototype)
-const baseNail = new fabric.Ellipse({
-    left: 100,
-    top: 150,
-    rx: 80,       // width radius
-    ry: 180,      // height radius
-    fill: '#fce4ec', // default color
+// Start with the Almond shape as the default
+let baseNail = new fabric.Path('M 80 0 C 140 20 160 150 160 250 C 160 350 0 350 0 250 C 0 150 20 20 80 0 Z', {
+    left: 120,
+    top: 100,
+    fill: '#fce4ec', 
     selectable: false, // Prevents the user from moving the nail itself
-    evented: false     // Prevents the base nail from intercepting clicks
+    evented: false // Prevents the base nail from intercepting clicks
 });
 
 // Add the nail to the canvas
 canvas.add(baseNail);
+
+
+// Function to swap the nail shape
+function changeShape(shapeType) {
+    // Remember current color before deleting old shape
+    let currentColor = baseNail.get('fill');
+    
+    // Remove old nail from canvas
+    canvas.remove(baseNail);
+    
+    // Define the standard properties every shape shares
+    let commonProps = {
+        left: 120,
+        top: 100,
+        fill: currentColor,
+        selectable: false,
+        evented: false
+    };
+
+    // Draw new requested shape:
+    if (shapeType === 'oval') {
+        // Starts straight, curves at the very top
+        baseNail = new fabric.Path('M 0 100 C 0 0 160 0 160 100 L 160 250 C 160 350 0 350 0 250 Z', commonProps);
+    } else if (shapeType === 'square') {
+        // Flat top, sharp 90-degree corners
+        baseNail = new fabric.Path('M 0 0 L 160 0 L 160 250 C 160 350 0 350 0 250 Z', commonProps);
+    } else if (shapeType === 'soft_square') {
+        // Flat top, rounded corners using Quadratic curves (Q)
+        baseNail = new fabric.Path('M 20 0 L 140 0 Q 160 0 160 20 L 160 250 C 160 350 0 350 0 250 L 0 20 Q 0 0 20 0 Z', commonProps);
+    } else if (shapeType === 'almond') {
+        // Smooth continuous curve from the tip all the way down
+        baseNail = new fabric.Path('M 80 0 C 140 20 160 150 160 250 C 160 350 0 350 0 250 C 0 150 20 20 80 0 Z', commonProps);
+    } else if (shapeType === 'coffin') {
+        // Flat tip at the top, angled straight sides
+        baseNail = new fabric.Path('M 40 0 L 120 0 L 160 250 C 160 350 0 350 0 250 Z', commonProps);
+    } else if (shapeType === 'stiletto') {
+        // Sharp point at the top, angled straight sides
+        baseNail = new fabric.Path('M 80 0 L 160 250 C 160 350 0 350 0 250 Z', commonProps);
+    }
+    
+    // Add new nail
+    canvas.add(baseNail);
+
+    // Push it to the very back layer under decals
+    canvas.sendToBack(baseNail); 
+
+    // Tell browser to repaint the canvas 
+    canvas.renderAll();
+}
 
 // Function to change the base color
 function changePolishColor(colorHex) {
