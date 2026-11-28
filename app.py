@@ -12,7 +12,7 @@ supabase = create_client(url, key)
 
 @app.route('/')
 def home():
-    return "Supabase connected successfully!"
+    return render_template('home.html')
 
 # New route for the interactive canvas
 @app.route('/designer')
